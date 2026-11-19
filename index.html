@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKKIRA · Mídia Kit 2026</title>
+  <meta name="description" content="Mídia kit de AKKIRA: Indie Tech, Tech House e Indie Dance. Destaques no Beatport, lançamentos, vídeos ao vivo e booking.">
+  <meta property="og:title" content="AKKIRA · Mídia Kit 2026">
+  <meta property="og:description" content="Indie Tech · Tech House · Indie Dance. Releases, vídeos ao vivo e booking.">
+  <meta property="og:image" content="assets/fotos/capa.webp">
+  <meta name="theme-color" content="#ebe4d6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b2a78'/%3E%3Ccircle cx='10' cy='16' r='5' fill='none' stroke='%23efe9dd' stroke-width='2.4'/%3E%3Ccircle cx='22' cy='16' r='5' fill='none' stroke='%23efe9dd' stroke-width='2.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a href="#inicio" class="marca" aria-label="AKKIRA, início"><img src="assets/logo-escura.png" alt="AKKIRA" class="marca-logo" width="1327" height="227"></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#bio"><b>A1</b>Bio</a>
+    <a href="#numeros"><b>A2</b>Destaques</a>
+    <a href="#musica"><b>A3</b>Lançamentos</a>
+    <a href="#ao-vivo"><b>A4</b>Na pista</a>
+    <a href="#booking" class="menu-cta">Booking</a>
+  </nav>
+</header>
+
+<!-- A fita solta: desenhada pelo app.js, passeia pela página toda -->
+<div class="fita" aria-hidden="true">
+  <svg class="fita-svg"><path class="fita-sombra"/><path class="fita-linha"/><path class="fita-brilho"/></svg>
+</div>
+
+<main>
+
+  <!-- ABERTURA: TV de tubo; o aftermovie passa na tela conforme a rolagem -->
+  <section id="inicio" class="cine" style="--altura: 360vh">
+    <div class="cine-palco">
+      <div class="marca-dagua marca-dagua--hero" aria-hidden="true">LADO A</div>
+      <span class="registro registro--a" aria-hidden="true"></span><span class="registro registro--b" aria-hidden="true"></span>
+
+      <div class="hero">
+        <div class="hero-texto">
+          <span class="rotulo">Mídia kit 2026 · Lado A</span>
+          <h1 class="hero-logo"><img src="assets/logo-escura.png" alt="AKKIRA" width="1327" height="227"></h1>
+          <ul class="generos" aria-label="Gêneros">
+            <li>Indie Tech</li>
+            <li>Tech House</li>
+            <li>Indie Dance</li>
+          </ul>
+          <div class="momentos">
+            <div class="momento" data-de="0" data-ate="0.33">
+              <p class="destaque">Groove, emoção e <em>intensidade</em> em sets que conectam a pista.</p>
+            </div>
+            <div class="momento" data-de="0.33" data-ate="0.66">
+              <p class="destaque"><strong>#3</strong> no Hype Mainstage do Beatport com <em>“Overdrive”</em>, ao lado de Lmore.</p>
+            </div>
+            <div class="momento" data-de="0.66" data-ate="1">
+              <p class="destaque">Residente do 2800 Music Club, em <em>Londrina</em>.</p>
+              <div class="acoes">
+                <a href="#booking" class="botao">Booking</a>
+                <a href="#musica" class="botao botao--linha">Ouvir</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tv" aria-hidden="true">
+          <span class="tv-antena"></span>
+          <div class="tv-corpo">
+            <div class="tv-moldura">
+              <div class="tv-tela">
+                <canvas class="cine-canvas"></canvas>
+                <span class="tv-scan"></span><span class="tv-vinheta"></span><span class="tv-reflexo"></span>
+                <div class="osd">
+                  <span class="osd-rec"><i></i>REC</span>
+                  <span class="osd-tempo" data-osd-tempo>0:00:00</span>
+                  <span class="osd-canal" data-canal>CH 01</span>
+                  <span class="osd-play">▶ PLAY</span>
+                </div>
+              </div>
+            </div>
+            <div class="tv-painel">
+              <span class="tv-marca">AKKIRA</span>
+              <span class="tv-botao" data-dial></span>
+              <span class="tv-botao tv-botao--p"></span>
+              <span class="tv-alto"></span>
+              <span class="tv-led"></span>
+            </div>
+          </div>
+          <span class="tv-pes"></span>
+        </div>
+      </div>
+
+      <div class="cine-dica" aria-hidden="true"><span></span>role</div>
+    </div>
+  </section>
+
+  <!-- LADO A: a cassete de onde a fita sai -->
+  <section class="lado" aria-label="Índice do mídia kit">
+    <div class="lado-grade">
+      <div class="cassete" data-cassete="fonte" data-etiqueta="MÍDIA KIT 2026" data-lado="LADO A"></div>
+      <nav class="jcard" aria-label="Faixas do mídia kit">
+        <span class="rotulo">Lado A · 6 faixas</span>
+        <ol>
+          <li><a href="#bio"><b>A1</b><span>Bio</span><i></i></a></li>
+          <li><a href="#numeros"><b>A2</b><span>Destaques</span><i></i></a></li>
+          <li><a href="#musica"><b>A3</b><span>Lançamentos</span><i></i></a></li>
+          <li><a href="#ao-vivo"><b>A4</b><span>Na pista</span><i></i></a></li>
+          <li><a href="#palcos"><b>A5</b><span>Onde já tocou</span><i></i></a></li>
+          <li><a href="#booking"><b>A6</b><span>Booking</span><i></i></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- A1 · BIO: release + filme de fotos passando -->
+  <section id="bio" class="secao">
+    <div class="marca-dagua marca-dagua--logo" aria-hidden="true"><img src="assets/logo-escura.png" alt=""></div>
+    <div class="secao-grade secao-grade--bio">
+      <div class="revelar">
+        <span class="rotulo">A1 · Bio</span>
+        <h2>Groove, emoção e <em>intensidade</em>.</h2>
+        <div class="release">
+          <p>Com uma sonoridade que combina groove, emoção e intensidade, AKKIRA transita entre o Indie Tech, o Tech House e o Indie Dance, construindo sets que equilibram energia e sensibilidade e conectam a pista de forma autêntica.</p>
+          <p>Residente do 2800 Music Club, em Londrina, já dividiu palco com nomes relevantes da cena. Sua primeira faixa, “Your Heart”, com Benicci, chegou ao #8 do Hype Indie Dance no Beatport, e em 2026 “Overdrive”, com Lmore, alcançou o #3 do Hype Mainstage.</p>
+          <p>Com mais de 10 mil novos seguidores em um ano de projeto e performances marcadas por entrega, carisma e conexão com a pista, AKKIRA é um nome em ascensão no cenário eletrônico nacional.</p>
+        </div>
+        <button class="link-seta" data-copiar-release type="button">Copiar release ↗</button>
+      </div>
+      <div class="pelicula" aria-label="Fotos de AKKIRA">
+        <div class="pelicula-rolo" data-pelicula></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A2 · DESTAQUES (fundo roxo) -->
+  <section id="numeros" class="secao secao--escura secao--larga">
+    <div class="marca-dagua marca-dagua--texto marca-dagua--clara" aria-hidden="true">BEATPORT</div>
+    <div class="cabecalho cabecalho--centro revelar">
+      <span class="rotulo rotulo--claro">A2 · Números</span>
+      <h2>Destaques</h2>
+    </div>
+    <div class="numeros" data-lista="numeros"></div>
+  </section>
+
+  <!-- A3 · LANÇAMENTOS -->
+  <section id="musica" class="secao secao--larga">
+    <svg class="vinil" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="196" stroke-width="2"/><circle cx="200" cy="200" r="176"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="146"/><circle cx="200" cy="200" r="130"/><circle cx="200" cy="200" r="114"/><circle cx="200" cy="200" r="98"/><circle cx="200" cy="200" r="66" stroke-width="2"/><circle cx="200" cy="200" r="8" stroke-width="2"/></g>
+    </svg>
+    <div class="cabecalho revelar">
+      <span class="rotulo">A3 · Música</span>
+      <h2>Lançamentos</h2>
+    </div>
+    <div class="faixas revelar" data-lista="lancamentos"></div>
+    <a class="link-seta" data-ouvir-tudo target="_blank" rel="noopener" hidden></a>
+  </section>
+
+  <!-- A4 · AO VIVO -->
+  <section id="ao-vivo" class="secao secao--larga">
+    <div class="marca-dagua marca-dagua--texto" aria-hidden="true">LIVE</div>
+    <div class="cabecalho cabecalho--linha revelar">
+      <div>
+        <span class="rotulo">A4 · Ao vivo</span>
+        <h2>Na <em>pista</em></h2>
+      </div>
+      <div>
+        <p>Warmups para Zac, Mila Journée e Victor Lou, adaptando sonoridade e BPM a cada situação, inclusive com vertentes mais lentas. Toque para ver com som.</p>
+        <div class="abas" role="tablist" data-abas></div>
+      </div>
+    </div>
+    <div class="trilho" data-lista="videos" tabindex="0" aria-label="Vídeos ao vivo"></div>
+  </section>
+
+  <!-- A5 · PALCOS -->
+  <section id="palcos" class="secao secao--larga">
+    <div class="marca-dagua marca-dagua--texto" aria-hidden="true">LINE-UP</div>
+    <div class="cabecalho revelar">
+      <span class="rotulo">A5 · Palcos</span>
+      <h2>Onde já tocou</h2>
+    </div>
+    <div class="letreiro" data-lista="dividiuLine" aria-label="Dividiu line com"></div>
+    <div class="palcos-grade">
+      <div class="cartao revelar" data-bloco="residencias"><h3>Residência</h3><ul class="lista-palcos" data-lista="residencias"></ul></div>
+      <div class="cartao revelar" data-bloco="eventos"><h3>Warmup para</h3><ul class="lista-palcos" data-lista="eventos"></ul></div>
+    </div>
+  </section>
+
+  <!-- A6 · BOOKING -->
+  <section id="booking" class="secao secao--contato">
+    <div class="marca-dagua marca-dagua--texto" aria-hidden="true">BOOKING</div>
+    <img class="arte arte--direita arte--foto" src="assets/fotos/booking.webp" alt="" loading="lazy">
+    <div class="booking revelar">
+      <span class="rotulo">A6 · Booking</span>
+      <h2>Bookings</h2>
+      <a class="contato-grande" data-whats-link target="_blank" rel="noopener">(43) 98413-3160</a>
+      <button class="contato-grande" type="button" data-copiar="akkiramusic@gmail.com">akkiramusic@gmail.com</button>
+      <ul class="redes" data-lista="redes"></ul>
+      <div class="acoes">
+        <a class="botao" data-whats-link target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <button class="botao botao--linha" type="button" data-pdf>Salvar mídia kit em PDF</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Rodapé: a outra cassete, que vai enchendo com a fita -->
+<footer class="rodape">
+  <div class="rodape-conteudo">
+    <div class="cassete cassete--destino" data-cassete="destino" data-etiqueta="AKKIRA · 2026" data-lado="LADO A ✓"></div>
+    <div class="rodape-info">
+      <img src="assets/logo-escura.png" alt="AKKIRA" class="rodape-logo" width="1327" height="227">
+      <ul class="generos generos--rodape" aria-label="Gêneros"><li>Indie Tech</li><li>Tech House</li><li>Indie Dance</li></ul>
+      <span class="rodape-fim">Fim do lado A · Londrina, PR · <span data-ano></span></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="tela" aria-label="Player">
+  <button class="tela-fechar" type="button" aria-label="Fechar">×</button>
+  <div class="tela-conteudo"></div>
+</dialog>
+
+<a class="whats" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
