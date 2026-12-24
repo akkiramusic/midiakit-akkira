@@ -1,5 +1,5 @@
 /* AKKIRA v2 · branco + azul marinho (Pantone 294) */
-:root{--azul:#0e4c74;--fundo-azul:#0a2a3e;--grise:#2a7f97;--claro:#dbedf2;--branco:#fff;--papel:#f8fafb;--m:clamp(18px,2.4vw,40px);--mono:"Courier Prime","Courier New",monospace;--tit:"Inter Tight",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+:root{--azul:#0062ae;--fundo-azul:#05294f;--grise:#2590d8;--claro:#dceefb;--branco:#fff;--papel:#f8fafb;--m:clamp(18px,2.4vw,40px);--mono:"Courier Prime","Courier New",monospace;--tit:"Inter Tight",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--branco);color:var(--azul);font:400 15px/1.35 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -43,8 +43,8 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 /* abertura */
 .abertura{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--fundo-azul)}
 .ab-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.06) blur(.4px)}
-.ab-tinta{position:absolute;inset:0;background:linear-gradient(rgba(10,42,62,.42),transparent 22%,transparent 52%,rgba(7,30,44,.86)),rgba(14,76,116,.34)}
-.ab-tinta::before{content:"";position:absolute;inset:0;background:#1e6988;mix-blend-mode:color;opacity:.62}
+.ab-tinta{position:absolute;inset:0;background:linear-gradient(rgba(5,41,79,.42),transparent 22%,transparent 52%,rgba(4,29,56,.86)),rgba(0,98,174,.34)}
+.ab-tinta::before{content:"";position:absolute;inset:0;background:#157cc6;mix-blend-mode:color;opacity:.62}
 .abertura .grao{opacity:.42}
 .ab-leitura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ab-base{position:absolute;left:var(--m);right:var(--m);bottom:clamp(22px,3.4vh,40px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;align-items:end}
@@ -72,15 +72,15 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 .numeros{overflow:hidden;padding-bottom:clamp(90px,13vh,140px)}
 .filme{margin:clamp(20px,5vh,56px) calc(var(--m)*-1) 0;perspective:1400px}
 .fi-fita{--q:clamp(250px,24.5vw,440px);width:calc(var(--q)*6 + 7*14px);margin-left:calc(50% - var(--q)*3 - 49px);background:var(--fundo-azul);color:#fff;transform:translate3d(var(--x,0),0,0) rotateX(9deg) rotateZ(-1.6deg);will-change:transform;padding:10px 0}
-.fi-borda{position:relative;display:flex;justify-content:space-between;padding:0 14px;font-size:12px;font-weight:700;color:#8fcbda;line-height:1}
+.fi-borda{position:relative;display:flex;justify-content:space-between;padding:0 14px;font-size:12px;font-weight:700;color:#98d3f8;line-height:1}
 .fi-borda:first-child{padding-bottom:34px}.fi-borda:last-child{padding-top:34px}
 .fi-borda::after{content:"";position:absolute;left:0;right:0;height:17px;background:repeating-linear-gradient(90deg,transparent 0 9px,#fff 9px 21px,transparent 21px 30px)}.fi-borda:first-child::after{bottom:9px}.fi-borda:last-child::after{top:9px}
 .fi-fita dl{display:flex;gap:14px;padding:0 14px}
 .qd{position:relative;flex:0 0 var(--q);aspect-ratio:4/4.5;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .5s var(--ease)}
 .qd::before,.qd::after{content:"";position:absolute;inset:0 0 44%;z-index:-1;background:var(--img) var(--pos)/cover}
-.qd::before{background-color:#1e6988;background-blend-mode:luminosity;transition:transform 1.2s var(--ease);filter:contrast(1.15) brightness(1.25)}
+.qd::before{background-color:#157cc6;background-blend-mode:luminosity;transition:transform 1.2s var(--ease);filter:contrast(1.15) brightness(1.25)}
 .qd::after{background:linear-gradient(transparent 62%,var(--fundo-azul))}.qd.vz::before,.qd.vz::after{bottom:0}
-.qd.vz::after{background:rgba(10,42,62,.25)}
+.qd.vz::after{background:rgba(5,41,79,.25)}
 .qd dt{font:300 clamp(54px,5.6vw,100px)/.9 var(--tit);letter-spacing:-.055em;margin-bottom:12px;font-variant-numeric:tabular-nums}
 .qd dd{font-size:15px}
 @media(hover:hover){.qd:hover{transform:scale(1.035);z-index:2}.qd:hover::before{transform:scale(1.07)}}
@@ -99,7 +99,7 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 /* pista */
 .pista{height:580vh;background:var(--fundo-azul);position:relative}.pi-tela{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--fundo-azul) center/cover}
 .pi-canvas,.pi-plano{position:absolute;inset:0;width:100%;height:100%}.pi-plano{object-fit:cover}
-.pi-sombra{position:absolute;inset:0;background:linear-gradient(rgba(6,27,40,.5),transparent 18%,transparent 55%,rgba(6,27,40,.85));pointer-events:none}
+.pi-sombra{position:absolute;inset:0;background:linear-gradient(rgba(3,26,51,.5),transparent 18%,transparent 55%,rgba(3,26,51,.85));pointer-events:none}
 .pi-abrir{position:absolute;inset:0;width:100%;cursor:pointer}
 .pi-base{position:absolute;left:var(--m);right:var(--m);bottom:30px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;pointer-events:none}
 .pi-base>div{grid-column:1/7}.pi-base .t{margin-top:12px}.pi-atual{font-size:16px}.pi-atual u{text-underline-offset:4px}
@@ -115,7 +115,7 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 .fl-sets{grid-column:1/-1}.fl-yt{display:flex;justify-content:space-between;margin-bottom:14px;font-size:16px}.fl-yt a{text-decoration:underline;text-underline-offset:4px}
 .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:1200px}
 .set{position:relative;overflow:hidden;aspect-ratio:16/10;color:#fff;background:var(--fundo-azul);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .35s var(--ease)}
-.set img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transform:scale(1.04)}.set::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(6,27,40,.9))}
+.set img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transform:scale(1.04)}.set::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(3,26,51,.9))}
 .set-circ{position:absolute;z-index:1;left:var(--cx,50%);top:var(--cy,100%);width:0;aspect-ratio:1;border-radius:50%;background:var(--azul);transform:translate(-50%,-50%);transition:width .7s var(--ease)}
 .set-txt{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;display:grid;gap:4px}.set-txt b{font:500 clamp(24px,2.3vw,40px)/1 var(--tit);letter-spacing:-.035em}.set-txt span{line-height:1.25}.set-dur{font-weight:700}.set-dur u{margin-left:10px;text-underline-offset:4px}
 @media(hover:hover){.set:hover .set-circ{width:260%}}
@@ -125,7 +125,7 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 .pa-col{display:flex;flex-direction:column;gap:clamp(14px,2.2vw,34px);will-change:transform}.pa-col:nth-child(2){margin-top:-16vw}
 .pa-col div{position:relative;aspect-ratio:16/9;overflow:hidden;flex:none}.pa-col video{width:100%;height:100%;object-fit:cover;filter:brightness(1.002)}
 .pa-col div::after{content:"";position:absolute;inset:-60px;background:url(assets/grao.png);mix-blend-mode:soft-light;opacity:.6}
-.pa-veu{position:absolute;inset:0;background:rgba(10,42,62,.22)}.pa-veu::before{content:"";position:sticky;top:0;display:block;height:90px;background:linear-gradient(rgba(6,27,40,.75),transparent)}
+.pa-veu{position:absolute;inset:0;background:rgba(5,41,79,.22)}.pa-veu::before{content:"";position:sticky;top:0;display:block;height:90px;background:linear-gradient(rgba(3,26,51,.75),transparent)}
 .pa-preso{position:relative;height:270vh}
 .pa-bloco{position:sticky;top:11svh;margin:0 auto;width:76vw;height:80svh;min-height:560px;background:#fff;color:var(--azul);display:grid;grid-template-columns:1fr 1fr}
 .pa-txt{padding:clamp(22px,2.4vw,42px);display:flex;flex-direction:column;justify-content:space-between;min-width:0}
@@ -133,7 +133,7 @@ i[lang=ja]{font:500 .92em/1 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sa
 .pa-v{position:absolute;inset:0;margin:0;clip-path:inset(0 0 0 100%);z-index:1}.pa-v.sai{clip-path:none}.pa-v.on{clip-path:none;z-index:2}.pa-duo.anda .pa-v.on{animation:pa-entra .95s var(--ease)}.pa-duo.volta .pa-v.on{animation-name:pa-entra-v}
 @keyframes pa-entra{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}@keyframes pa-entra-v{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .pa-v video{width:100%;height:100%;object-fit:cover;object-position:50% 80%;filter:saturate(.8) contrast(1.03)}.pa-duo.anda .on video{animation:pa-zoom 1.4s var(--ease)}@keyframes pa-zoom{from{transform:scale(1.14)}}
-.pa-v::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,42,62,.85));pointer-events:none}
+.pa-v::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,41,79,.85));pointer-events:none}
 .pa-v figcaption{position:absolute;z-index:3;left:clamp(18px,2vw,34px);right:18px;bottom:clamp(34px,3.4vw,54px);font:500 clamp(30px,3.7vw,70px)/1 var(--tit);letter-spacing:-.04em}.pa-duo.anda .on figcaption{animation:pa-nome .8s .25s var(--ease) both}@keyframes pa-nome{from{opacity:0;transform:translateY(40%);filter:blur(8px)}}
 .pa-nav{position:absolute;z-index:4;left:clamp(18px,2vw,34px);right:clamp(18px,2vw,34px);bottom:4px;display:flex;gap:8px}.pa-nav button{flex:1;padding:14px 0}.pa-nav i{display:block;height:2px;background:linear-gradient(#fff,#fff) 0/calc(var(--p,0)*100%) 100% no-repeat rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){.pa-duo *{animation:none!important}}

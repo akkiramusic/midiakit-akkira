@@ -68,29 +68,29 @@ void main(){vec2 p=v;float ar=R.x/R.y,t=T*.6;vec2 q=vec2(p.x*ar,p.y);
  l*=mix(1.,max(smoothstep(.40,.66,p.y),smoothstep(.90,.96,p.x)),W);l=clamp(l,0.,1.);
  vec2 c=floor(gl_FragCoord.xy/(1.6*K));float li=b8(c)*.8+h2(c+floor(T*8.))*.2;
  float pt=step(li,l*.92);float s=mix(l*.72,pt*(.35+.65*l),.62);
- vec3 a=mix(vec3(.039,.165,.243),vec3(.051,.271,.412),M),b=mix(vec3(.345,.698,.784),vec3(.953,.976,.984),l);
- vec3 esc=mix(a,b,s*mix(.92,.62,M)),cla=mix(vec3(1.),mix(vec3(.490,.765,.831),vec3(.055,.298,.455),l*l),s);
+ vec3 a=mix(vec3(.020,.161,.310),vec3(.004,.337,.608),M),b=mix(vec3(.400,.749,.961),vec3(.953,.976,.984),l);
+ vec3 esc=mix(a,b,s*mix(.92,.62,M)),cla=mix(vec3(1.),mix(vec3(.533,.800,.969),vec3(.000,.384,.682),l*l),s);
  gl_FragColor=vec4(mix(esc,cla,W),1.);}`;
 /* líquido azul com grão */
 const FLUIDO = `uniform float M;
 void main(){vec2 q=v*vec2(R.x/R.y,1.)*1.15;float t=T*.10;vec2 w=vec2(fb(q*1.3+t),fb(q*1.3+vec2(5.2,1.3)-t));float n=fb(q*1.2+w*2.1+t*.5),m=fb(q*2.+w.yx*1.6-t*.7);
  vec2 c=floor(gl_FragCoord.xy/(1.7*K));float g=h2(c+floor(T*9.)),li=b8(c);
- vec3 e=mix(vec3(.063,.314,.463),vec3(.035,.149,.220),smoothstep(.36,.62,n));e=mix(e,vec3(.149,.471,.576),smoothstep(.46,.74,m)*.85);e+=step(li,smoothstep(.56,.86,m)*.55)*.09;
- vec3 b=mix(vec3(1.),vec3(.337,.690,.776),step(li+.02,smoothstep(.50,.84,m)*.55));
+ vec3 e=mix(vec3(.012,.400,.694),vec3(.020,.145,.278),smoothstep(.36,.62,n));e=mix(e,vec3(.125,.541,.824),smoothstep(.46,.74,m)*.85);e+=step(li,smoothstep(.56,.86,m)*.55)*.09;
+ vec3 b=mix(vec3(1.),vec3(.388,.741,.957),step(li+.02,smoothstep(.50,.84,m)*.55));
  vec3 o=mix(e,b,M);o+=(g-.5)*mix(.055,.02,M);gl_FragColor=vec4(o,1.);}`;
 /* três ondas com separação de cor nas pontas; mudam com a sonoridade escolhida */
 const ONDAS = `uniform float A,Q;
 void main(){float x=(v.x-.5)*R.x/R.y,b=abs(v.x-.5)*2.;vec3 c=vec3(1.);
  for(int i=0;i<3;i++){float f=float(i),y=mix(.63,.80,v.x)+A*mix(.05,.11,v.x)*sin(x*Q+T*.55+f*(.10+.55*b*b))+A*.03*sin(x*Q*2.3-T*.4+f*.3),d=abs(v.y-y)*R.y/(K*900.);
-  vec3 k=i==0?vec3(.055,.298,.455):i==1?vec3(.200,.537,.631):vec3(.608,.816,.867);float l=.0016/(d+.0016)*.85+.13*exp(-d*13.);
+  vec3 k=i==0?vec3(.000,.384,.682):i==1?vec3(.196,.600,.871):vec3(.635,.843,.973);float l=.0016/(d+.0016)*.85+.13*exp(-d*13.);
   float li=b8(floor(gl_FragCoord.xy/(1.7*K)));l=mix(l,step(li+.02,l),.5*step(l,.6));c-=(1.-k)*l*.66*mix(.3,1.,smoothstep(.1,.75,v.x));}
- gl_FragColor=vec4(max(c,vec3(.055,.298,.455)),1.);}`;
+ gl_FragColor=vec4(max(c,vec3(.000,.384,.682)),1.);}`;
 /* pontos redondos em ordem de Bayer; o disparo e o toque espalham uma onda */
 const CAMPO = `uniform vec3 C;
 void main(){float z=6.*K;vec2 id=floor(gl_FragCoord.xy/z),f=fract(gl_FragCoord.xy/z)-.5,u=floor(id/4.)*4.*z/R.y;
  float n=fb(u*2.6+vec2(T*.05,-T*.03))*1.05-.40;float d=distance(u,vec2(C.x*R.x/R.y,C.y)),a=exp(-pow((d-C.z*.75)/.09,2.))*exp(-C.z*1.5);n=max(n,a);
- float on=step(b8(id)+.02,n),p=smoothstep(.36,.28,length(f))*on;vec3 k=mix(vec3(.086,.353,.490),vec3(.592,.808,.863),clamp(a*1.3,0.,1.));
- gl_FragColor=vec4(mix(vec3(.039,.165,.243),k,p*.8),1.);}`;
+ float on=step(b8(id)+.02,n),p=smoothstep(.36,.28,length(f))*on;vec3 k=mix(vec3(.039,.435,.729),vec3(.620,.835,.973),clamp(a*1.3,0.,1.));
+ gl_FragColor=vec4(mix(vec3(.020,.161,.310),k,p*.8),1.);}`;
 const SH = { abstrato: ABSTRATO, fluido: FLUIDO, ondas: ONDAS, campo: CAMPO };
 const fundos = $$(".fundo-gl").map(cv => { io.observe(cv); return { cv, k: cv.dataset.shader, g: gl(cv, SH[cv.dataset.shader]), m: +cv.dataset.modo || 0 }; });
 
@@ -101,7 +101,7 @@ void main(){float t=T;vec4 m=texture2D(t0,v);vec2 q=v*vec2(R.x/R.y,1.);
  float halo=m.g*(1.-m.r)*smoothstep(.3,.75,fb(q*3.+vec2(-t*.07,t*.1)))*.55;
  vec2 c=floor(gl_FragCoord.xy/(1.7*K));float li=b8(c)*.72+h2(c)*.28;
  float on=step(li,(dens+halo)*P*1.02-.004);
- gl_FragColor=vec4(mix(vec3(1.),mix(vec3(.055,.298,.455),vec3(.165,.498,.592),halo*1.3),on),1.);}`;
+ gl_FragColor=vec4(mix(vec3(1.),mix(vec3(.000,.384,.682),vec3(.145,.565,.847),halo*1.3),on),1.);}`;
 const tresCv = $(".num-tres canvas"), tres = gl(tresCv, TRES, 1); let tresP = 0; io.observe(tresCv);
 function desenhaTres() { const w = tresCv.clientWidth, h = tresCv.clientHeight; if (!w || !tres) return; const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
   const s = Math.min(h * 1.16, w * .74); x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#000"; x.fillRect(0, 0, w, h);
@@ -116,13 +116,13 @@ void main(){vec2 u;float b=1.;if(Z>0.){float r=R.x/R.y;u=vec2((v.x-.5)/Z+.5,(v.y
  l=clamp(l+(fb(v*vec2(3.,5.)+T*.06)-.5)*.42,0.,1.);l=mix(1.,l,b);
  float ti=Z>0.?smoothstep(.70,.80,v.y):smoothstep(.62,.74,v.y)*smoothstep(.72,.56,v.x);l=mix(l,1.,ti);
  vec2 c=floor(gl_FragCoord.xy/(1.7*K));float on=step(b8(c)*.9+h2(c)*.1,l*1.02+.02);
- gl_FragColor=vec4(mix(mix(vec3(.055,.298,.455),vec3(.165,.498,.592),smoothstep(.35,.9,l)),vec3(1.),on),1.);}`;
+ gl_FragColor=vec4(mix(mix(vec3(.000,.384,.682),vec3(.145,.565,.847),smoothstep(.35,.9,l)),vec3(1.),on),1.);}`;
 const PISTA = COVER + `uniform sampler2D t0,t1;uniform float A0,A1,X;
 vec3 le(sampler2D s,vec2 u){vec2 e=vec2(.9/960.,.9/540.);vec3 c=texture2D(s,u).rgb*.4+(texture2D(s,u+e).rgb+texture2D(s,u-e).rgb+texture2D(s,u+e*vec2(1,-1)).rgb+texture2D(s,u+e*vec2(-1,1)).rgb)*.15;c.r=mix(c.r,texture2D(s,u+vec2(.0016,0)).r,.6);c.b=mix(c.b,texture2D(s,u-vec2(.0016,0)).b,.6);return c;}
 void main(){float gz=sin(3.1416*clamp(X,0.,1.)),fx=floor(v.y*22.),gq=floor(T*13.);vec2 w=v;w.x+=step(.62,h1(fx+gq*3.7))*(h1(fx*2.3+gq)-.5)*.22*gz;vec3 a=le(t0,cv(w,A0,.5)),b=le(t1,cv(w,A1,.5));a.r=mix(a.r,texture2D(t0,cv(w+vec2(.02*gz,0.),A0,.5)).r,gz);b.b=mix(b.b,texture2D(t1,cv(w-vec2(.02*gz,0.),A1,.5)).b,gz);
  vec2 c=floor(gl_FragCoord.xy/(2.*K));float on=step(b8(c)*.75+fb(v*vec2(4.,3.))*.25+.001,X);
  vec3 o=mix(a,b,on);float l=dot(o,vec3(.3,.55,.15));
- vec3 d=mix(vec3(.024,.102,.153),vec3(.298,.647,.737),smoothstep(0.,.5,l));d=mix(d,vec3(.97,.985,.99),smoothstep(.48,.95,l));
+ vec3 d=mix(vec3(.012,.098,.192),vec3(.333,.702,.933),smoothstep(0.,.5,l));d=mix(d,vec3(.97,.985,.99),smoothstep(.48,.95,l));
  o=mix(o,d,.74);o+=(h2(floor(gl_FragCoord.xy/(1.2*K))+floor(T*14.)*3.1)-.5)*.085*(1.-.5*l);
  o*=1.-.35*pow(length(v-.5)*1.25,2.6);gl_FragColor=vec4(o,1.);}`;
 
@@ -133,7 +133,7 @@ const amostra = (arr, t) => arr[Math.min(arr.length - 1, Math.floor(t * L.fps + 
 let foco = .5;
 const estrela = (x, cx, cy, r) => { x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, q = i % 2 ? r * .2 : r; x.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q); } x.closePath(); x.fill(); };
 function tela(cv, x) { const d = dpr(), w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * d)) cv.width = Math.round(w * d); if (cv.height !== Math.round(h * d)) cv.height = Math.round(h * d); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [w, h]; }
-function rotulo(x, txt, px, py, cheio, ja) { x.font = `700 13px ${FAM}`; const w = x.measureText(txt).width + (ja ? 36 : 0); if (cheio) { x.fillRect(px, py - 14, w + 12, 20); x.save(); x.fillStyle = "#0e4c74"; } else x.save(); x.fillText(txt, px + 6, py); if (ja) { x.font = `500 12px ${JA}`; x.fillText(ja, px + 12 + x.measureText("").width + w - 34, py); } x.restore(); }
+function rotulo(x, txt, px, py, cheio, ja) { x.font = `700 13px ${FAM}`; const w = x.measureText(txt).width + (ja ? 36 : 0); if (cheio) { x.fillRect(px, py - 14, w + 12, 20); x.save(); x.fillStyle = "#0062ae"; } else x.save(); x.fillText(txt, px + 6, py); if (ja) { x.font = `500 12px ${JA}`; x.fillText(ja, px + 12 + x.measureText("").width + w - 34, py); } x.restore(); }
 function leAbertura() {
   const [w, h] = tela(abC, abX), t = abV.currentTime, vr = 16 / 9, r = w / h, x = abX;
   const len = amostra(L.lente, t), vis = amostra(L.visor, t), ros = amostra(L.rosto, t), olh = amostra(L.olho, t);
@@ -193,7 +193,7 @@ new IntersectionObserver(([e]) => { duOn = e.isIntersecting; duOn ? duToca() : $
 /* ───────── redes ───────── */
 const redes = $(".re-palco"), roCv = $(".re-roda"), roG = gl(roCv, RODA, 1), roV = document.createElement("video"), linhas = $(".re-linhas"); io.observe(redes);
 roV.muted = roV.loop = roV.playsInline = true; roV.preload = "none"; roV.src = "assets/video/roda.mp4";
-const nos = $$(".no"); linhas.innerHTML = nos.map(() => "<line/>").join("") + '<circle r="9" fill="#fff" stroke="#0e4c74"/><circle r="3" fill="#0e4c74"/>';
+const nos = $$(".no"); linhas.innerHTML = nos.map(() => "<line/>").join("") + '<circle r="9" fill="#fff" stroke="#0062ae"/><circle r="3" fill="#0062ae"/>';
 function redesQuadro(T) {
   if (roV.paused) toca(roV); if (roG) { if (roV.readyState >= 2) roG.tex(0, roV); roG.pinta({ T: T % 600, A: 16 / 9, Z: cel() ? 2 : 0, Y: .43 }); }
   const w = redes.clientWidth, h = redes.clientHeight, r = w / h, vr = 16 / 9, W = cel() ? w * 2 : r < vr ? h * vr : w, H = W / vr;
@@ -206,7 +206,7 @@ function redesQuadro(T) {
 /* ───────── glitch: a imagem quebra em fatias por um instante ───────── */
 function glitch(img, cv, ms = 380) {
   if (calmo || !img.naturalWidth) return; const w = cv.width = Math.min(900, img.clientWidth), h = cv.height = Math.round(w * img.clientHeight / img.clientWidth), x = cv.getContext("2d"), e = Math.max(w / img.naturalWidth, h / img.naturalHeight), sw = w / e, sh = h / e, op = getComputedStyle(img).objectPosition.split(" ").map(parseFloat), sx = (img.naturalWidth - sw) * op[0] / 100, sy = (img.naturalHeight - sh) * op[1] / 100, t0 = performance.now(); let ult = 0; cv.style.opacity = 1;
-  (function f(t) { const k = (t - t0) / ms; if (k >= 1) { cv.style.opacity = 0; return; } if (t - ult > 45) { ult = t; x.globalCompositeOperation = "source-over"; x.drawImage(img, sx, sy, sw, sh, 0, 0, w, h); for (let y = 0; y < h;) { const a = 6 + Math.random() * h * .11, o = Math.random() < .55 ? (Math.random() - .5) * w * .3 * (1 - k) : 0; if (o) { x.globalCompositeOperation = "source-over"; x.drawImage(img, sx, sy + y / e, sw, a / e, o, y, w, a); x.globalCompositeOperation = "screen"; x.globalAlpha = .55; x.fillStyle = "#24748f"; x.fillRect(o > 0 ? 0 : w + o, y, Math.abs(o), a); x.drawImage(img, sx, sy + y / e, sw, a / e, o * 1.5, y, w, a); x.globalAlpha = 1; } y += a; } } requestAnimationFrame(f); })(t0 + 1);
+  (function f(t) { const k = (t - t0) / ms; if (k >= 1) { cv.style.opacity = 0; return; } if (t - ult > 45) { ult = t; x.globalCompositeOperation = "source-over"; x.drawImage(img, sx, sy, sw, sh, 0, 0, w, h); for (let y = 0; y < h;) { const a = 6 + Math.random() * h * .11, o = Math.random() < .55 ? (Math.random() - .5) * w * .3 * (1 - k) : 0; if (o) { x.globalCompositeOperation = "source-over"; x.drawImage(img, sx, sy + y / e, sw, a / e, o, y, w, a); x.globalCompositeOperation = "screen"; x.globalAlpha = .55; x.fillStyle = "#1d86cf"; x.fillRect(o > 0 ? 0 : w + o, y, Math.abs(o), a); x.drawImage(img, sx, sy + y / e, sw, a / e, o * 1.5, y, w, a); x.globalAlpha = 1; } y += a; } } requestAnimationFrame(f); })(t0 + 1);
 }
 $$(".fx-capa").forEach(c => { const v = document.createElement("canvas"), i = $("img", c); v.className = "glitch"; c.append(v); i.addEventListener("load", () => {}); c.addEventListener("pointerenter", () => glitch(i, v, 450)); });
 
@@ -297,7 +297,7 @@ void main(){vec2 u=(v-.5)*2.*vec2(R.x/R.y,1.);vec3 f=normalize(D-O),ri=normalize
    if(q.z>.028&&w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){ehT=1.;vec3 c=texture2D(t0,w).rgb;float y=dot(c,vec3(.3,.59,.11));float ru=h2(floor(w*vec2(160.,90.))+floor(T*20.));vec3 k=mix(c,vec3(y),.45)*vec3(.72,1.0,1.10);k=mix(vec3(ru*.7),k,smoothstep(.15,.8,L));l=mix(.05+sp*.3+rm*.2,dot(k,vec3(.33)),step(.01,L));tela=k;}
    else if(q.z<-.028){vec2 g=vec2(1.-(q.x-.22)/.56,(q.y+.046)/.092);if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.)l=mix(l,.04,texture2D(t1,g).r);}}}
  float q=clamp(l,0.,1.)*3.;float k=floor(q+b8(floor(gl_FragCoord.xy))*.96);
- vec3 c=k<.5?vec3(.039,.165,.243):k<1.5?vec3(.055,.298,.455):k<2.5?vec3(.302,.651,.737):vec3(.949,.976,.980);
+ vec3 c=k<.5?vec3(.020,.161,.310):k<1.5?vec3(.000,.384,.682):k<2.5?vec3(.341,.706,.933):vec3(.949,.976,.980);
  gl_FragColor=vec4(mix(c,tela*.85,ehT*smoothstep(.35,.95,Z)),1.);}`;
 const ent = $(".entrada"); let filmando = false;
 const filma = () => { filmando = true; toca(abV); };
