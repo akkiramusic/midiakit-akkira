@@ -4,9 +4,6 @@ window.AKKIRA = {
   mensagem: "Olá! Quero consultar uma data com AKKIRA.",
   email: "akkiramusic@gmail.com",
   // tipo: h = horizontal, v = vertical (como abre no player)
-  drops: [
-    { n: 1, dur: "0:44", tipo: "h" }, { n: 2, dur: "0:44", tipo: "v" }, { n: 3, dur: "1:00", tipo: "h" },
-    { n: 4, dur: "0:35", tipo: "v" }, { n: 5, dur: "0:25", tipo: "h" }, { n: 6, dur: "0:33", tipo: "v" },
-    { n: 7, dur: "0:32", tipo: "v" }, { n: 8, dur: "0:42", tipo: "v" }, { n: 9, dur: "0:40", tipo: "v" },
-  ],
+  // arquivo: número dos vídeos em assets/drops (p = prévia, m = prévia no celular, c = completo com som). 21 a 29 = Novo Drop 1 a 9.
+  drops: [{ n: 21, dur: "0:44" }, { n: 22, dur: "0:46" }, { n: 23, dur: "0:37" }, { n: 24, dur: "0:50" }, { n: 25, dur: "0:45" }, { n: 26, dur: "0:45" }, { n: 27, dur: "0:44" }, { n: 28, dur: "0:38" }, { n: 29, dur: "0:48" }],
 };
